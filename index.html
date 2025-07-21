@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>متوسطة أول نوفمبر 1954</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Changa:wght@700&display=swap" rel="stylesheet">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Loader -->
+  <div id="loader"><div class="spinner"></div></div>
+
+  <div class="background"></div>
+
+  <!-- Hamburger Menu Toggle -->
+  <input type="checkbox" id="menu-toggle">
+  <label for="menu-toggle" class="hamburger">
+    <span></span><span></span><span></span>
+  </label>
+  <nav class="menu glass">
+    <a href="index.html"><i class="fa-solid fa-house"></i> الصفحة الرئيسية</a>
+    <a href="location.html"><i class="fa-solid fa-location-dot"></i> الموقع الجغرافي</a>
+  </nav>
+
+  <!-- Language Switch -->
+  <div class="lang-switch">
+    <button onclick="setLanguage('ar')">🇸🇦</button>
+    <button onclick="setLanguage('en')">🇬🇧</button>
+    <button onclick="setLanguage('fr')">🇫🇷</button>
+  </div>
+
+  <!-- Theme Switch -->
+  <div class="theme-switch">
+    <button onclick="toggleTheme()">🌓</button>
+  </div>
+
+  <header class="glass fade-in" data-aos="fade-down">
+    <img src="images/logo.jpg" class="logo" alt="شعار المتوسطة">
+    <h1 id="school-name">متوسطة أول نوفمبر 1954</h1>
+  </header>
+
+  <main class="glass fade-in-delayed">
+    <!-- About Section -->
+    <section class="about" data-aos="fade-up">
+      <h2 id="about-title">من نحن؟</h2>
+      <p id="about-text">
+        متوسطة أول نوفمبر 1954 مؤسسة تعليمية عمومية تقع في قلب مدينة المسيلة.
+        تأسست بهدف توفير تعليم متوسط عالي الجودة، يركز على القيم الوطنية والتفوق الدراسي والانضباط.
+        تسعى المؤسسة إلى خلق بيئة تربوية آمنة ومحفّزة، حيث يعمل الطاقم التربوي والإداري بتفانٍ
+        لخدمة التلاميذ وتنمية قدراتهم الفكرية والاجتماعية. كما تدمج المؤسسة التكنولوجيا في العملية التعليمية،
+        وتحرص على بناء شخصية المتعلم على أسس المواطنة، الاحترام، والتفكير النقدي والإبداعي.
+      </p>
+    </section>
+
+    <!-- UNESCO Section -->
+    <section class="about" data-aos="fade-up">
+      <h2 id="unesco-title"><i class="fa-solid fa-globe"></i> عضو في الجمعيات والنوادي التابعة لليونسكو</h2>
+      <div class="unesco-section">
+        <img src="images/unesco-logo.png" class="unesco-logo" alt="UNESCO Logo">
+        <p id="unesco-text">
+          تفخر متوسطة أول نوفمبر 1954 بانضمامها إلى شبكة المؤسسات التعليمية التابعة لليونسكو.
+          تُمثل هذه العضوية التزاماً بمبادئ السلام، التنمية المستدامة، والتنوع الثقافي.
+          من خلال الأنشطة التربوية والمشاريع المشتركة، تفتح المؤسسة آفاقاً دولية أمام تلاميذها
+          وتمنحهم الفرصة للتفاعل مع القضايا العالمية مثل البيئة، حقوق الإنسان، والحوار بين الثقافات.
+          وتُعتبر هذه الشراكة إضافة نوعية للبعد التربوي للمؤسسة وتعزز مكانتها وطنياً ودولياً.
+        </p>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" data-aos="fade-up">
+      <h2 id="contact-title"><i class="fa-solid fa-address-book"></i> تواصل معنا</h2>
+      <p><i class="fa-solid fa-envelope"></i> <span id="email-label">البريد الإلكتروني:</span>
+        <a href="mailto:Cem1novembre28003@gmail.com">Cem1novembre28003@gmail.com</a></p>
+      <p><i class="fa-solid fa-phone"></i> <span id="phone-label">الهاتف:</span>
+        <a href="tel:0663514568">0663 51 45 68</a></p>
+      <p><i class="fa-brands fa-instagram"></i> <span id="insta-label">إنستغرام:</span>
+        <a href="https://instagram.com/loucif%20doumi" target="_blank">instagram.com/loucif doumi</a></p>
+    </section>
+  </main>
+
+  <footer class="glass">
+    <p>© 2025 - الموقع من تطوير التلميذ <strong>أنس بختي</strong>.</p>
+  </footer>
+
+  <!-- Scroll to Top Button -->
+  <button id="scrollTopBtn" title="إلى الأعلى">⬆</button>
+
+  <!-- Scripts -->
+  <script src="lang.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>AOS.init();</script>
+  <script>
+    window.addEventListener("load", () => document.getElementById("loader").style.display = "none");
+    const scrollBtn = document.getElementById("scrollTopBtn");
+    window.onscroll = () => scrollBtn.style.display = window.scrollY > 300 ? "block" : "none";
+    scrollBtn.onclick = () => window.scrollTo({ top:0, behavior: 'smooth' });
+    function toggleTheme() { document.body.classList.toggle("dark"); }
+  </script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+body {
+  margin: 0;
+  font-family: 'Cairo', sans-serif;
+  color: white;
+  overflow-x: hidden;
+}
+.background {
+  background: url("images/revolution-bg.jpg") center/cover no-repeat fixed;
+  filter: blur(12px);
+  position: fixed;
+  width:100vw; height:100vh; top:0; left:0; z-index:-2;
+}
+#loader {position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:9999;
+  background:#000;display:flex;justify-content:center;align-items:center;}
+.spinner {border:6px solid #f3f3f3;border-top:6px solid #00d4ff;border-radius:50%;width:50px;height:50px;animation:spin .8s linear infinite;}
+@keyframes spin{0%{transform:rotate(0);}100%{transform:rotate(360deg);}}
+.glass {
+  background: rgba(0,0,0,0.5);
+  backdrop-filter: blur(12px);
+  border-radius:15px; padding:20px; margin:20px;
+}
+.logo {
+  width:100px;height:100px;
+  border-radius:50%;
+  border-top:6px solid #fff;
+  border-bottom:6px solid #fff;
+  display:block; margin:0 auto 10px;
+}
+header,h1,h2 {font-family:'Changa',sans-serif;margin:10px 0;text-align:center;}
+.menu {
+  display:none; flex-direction:column; gap:10px;
+  position:fixed; top:70px; right:20px; background:rgba(0,0,0,0.8);
+  border-radius:10px; padding:10px; z-index:999;
+}
+#menu-toggle {display:none;}
+#menu-toggle:checked + .hamburger + .menu {display:flex;}
+.hamburger {
+  position:fixed;top:15px;right:20px;
+  width:30px;height:25px;
+  display:flex;flex-direction:column;justify-content:space-between;
+  z-index:1000;cursor:pointer;
+}
+.hamburger span {
+  height:4px;width:100%;background:white;border-radius:2px;transition:0.3s;
+}
+#menu-toggle:checked + .hamburger span:nth-child(1) {
+  transform:rotate(45deg) translate(5px,5px);
+}
+#menu-toggle:checked + .hamburger span:nth-child(2) {
+  opacity:0;
+}
+#menu-toggle:checked + .hamburger span:nth-child(3) {
+  transform:rotate(-45deg) translate(5px,-5px);
+}
+.lang-switch, .theme-switch {
+  position:fixed; top:15px; z-index:1000;
+}
+.lang-switch {left:15px;}
+.theme-switch {left:100px;}
+.lang-switch button, .theme-switch button {
+  background:none;border:none;font-size:20px;cursor:pointer;
+}
+.fade-in {animation:fadeIn 1s ease-out;}
+.fade-in-delayed {animation:fadeIn 1.5s ease-out;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-20px);}to{opacity:1;transform:translateY(0);}}
+.about {padding:20px;}
+.unesco-section {display:flex;align-items:flex-start;gap:15px;margin-top:15px;}
+.unesco-logo {width:80px; height:auto;}
+.map-container {margin-top:20px;}
+.btn-home {
+  display:inline-block;margin-top:15px;
+  background:rgba(255,255,255,0.1);padding:10px 20px;
+  border-radius:8px;color:white;border:1px solid white;
+  text-decoration:none;transition:0.3s;
+}
+.btn-home:hover {background:rgba(255,255,255,0.2);}
+#scrollTopBtn {
+  position:fixed;bottom:25px;right:25px;
+  display:none;background:rgba(255,255,255,0.2);
+  color:white;border:1px solid white;border-radius:10px;
+  padding:10px;cursor:pointer;font-size:22px;z-index:1000;
+  transition:0.3s;
+}
+#scrollTopBtn:hover {background:rgba(255,255,255,0.3);}
+body.dark {
+  background:#000;color:white;
+}
+body.dark .glass {
+  background:rgba(255,255,255,0.1); color:white;
+}
